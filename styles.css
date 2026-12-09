@@ -58,3 +58,9 @@ footer{background:#172f21;color:#e7eee6;padding:32px 0}.footer-row{display:flex;
  .nav-dropdown-menu a{min-height:48px}
 }
 @media(max-width:560px){.nav-dropdown-menu{grid-template-columns:1fr 1fr}}
+
+/* Device image thumbnails in technology dropdown */
+.nav-dropdown-menu a{gap:11px;padding:9px 11px}
+.nav-dropdown-menu a img{width:58px;height:48px;flex:0 0 58px;object-fit:cover;border-radius:5px}
+.nav-dropdown-menu a span{display:block}
+@media(max-width:850px){.nav-dropdown-menu a img{width:48px;height:42px;flex-basis:48px}}
