@@ -34,7 +34,12 @@
 </div></div></section>
 
 
-<section class="soft"><div class="container"><div class="section-head"><div class="eyebrow">ANDUWELL 4 PROFESSIONAL</div><h2>Cihazı yakından keşfedin.</h2><p>Uygulama yatağı, pedler ve cihazın farklı kullanım detayları.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;align-items:center"><img src="../assets/anduwell-2.png" alt="Anduwell 4 Professional ped detayı" loading="lazy" style="width:100%;height:280px;object-fit:contain;background:#f5f5f1;border-radius:14px"><img src="../assets/anduwell-3.png" alt="Anduwell 4 Professional cihazı ve uygulama" loading="lazy" style="width:100%;height:280px;object-fit:contain;background:#f5f5f1;border-radius:14px"><img src="../assets/anduwell-4.jpg.png" alt="Anduwell 4 Professional uygulama yatağı" loading="lazy" style="width:100%;height:280px;object-fit:contain;background:#f5f5f1;border-radius:14px"><img src="../assets/anduwell-5.jpg.png" alt="Anduwell 4 Professional ışıklı pedler" loading="lazy" style="width:100%;height:280px;object-fit:contain;background:#f5f5f1;border-radius:14px"></div></div></section>
+<section class="soft"><div class="container"><div class="section-head"><div class="eyebrow">ANDUWELL 4 PROFESSIONAL</div><h2>Cihazı yakından keşfedin.</h2><p>Uygulama yatağı, pedler ve cihazın farklı kullanım detayları.</p></div><div class="anduwell-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;align-items:center">
+<button class="anduwell-thumb" type="button" data-gallery-index="0" aria-label="Fotoğrafı büyüt: Anduwell ped detayı"><img src="../assets/anduwell-2.png" alt="Anduwell 4 Professional ped detayı" loading="lazy"></button>
+<button class="anduwell-thumb" type="button" data-gallery-index="1" aria-label="Fotoğrafı büyüt: Anduwell cihazı ve uygulama"><img src="../assets/anduwell-3.png" alt="Anduwell 4 Professional cihazı ve uygulama" loading="lazy"></button>
+<button class="anduwell-thumb" type="button" data-gallery-index="2" aria-label="Fotoğrafı büyüt: Anduwell uygulama yatağı"><img src="../assets/anduwell-4.jpg.png" alt="Anduwell 4 Professional uygulama yatağı" loading="lazy"></button>
+<button class="anduwell-thumb" type="button" data-gallery-index="3" aria-label="Fotoğrafı büyüt: Anduwell ışıklı pedler"><img src="../assets/anduwell-5.jpg.png" alt="Anduwell 4 Professional ışıklı pedler" loading="lazy"></button>
+</div></div></section>
 <section class="soft"><div class="container"><div class="section-head"><div class="eyebrow">5 BİYOFİZİKSEL ÇALIŞMA PRENSİBİ</div><h2>Anduwell teknolojisinin odaklandığı beş alan</h2><p>Üretici kullanım rehberinde cihazın çalışma yaklaşımı beş temel başlıkta açıklanır.</p></div>
 <div class="steps">
 <div class="step"><span>01</span><h3>Hücre aktivasyonu</h3><p>Hücre enerjisi, kolajen ve cilt görünümüyle ilişkili süreçleri desteklemeyi hedefleyen yaklaşım.</p></div>
@@ -61,7 +66,50 @@
 </div></section>
 
 <section><div class="container"><div class="section-head"><div class="eyebrow">MARIS SHAPE</div><h2>Size uygun uygulamayı birlikte değerlendirelim.</h2><p>Anduwell 4 Professional hakkında detaylı bilgi almak ve ön görüşme oluşturmak için bizimle iletişime geçebilirsiniz.</p><a class="btn" href="https://wa.me/905515084910">Ücretsiz ön görüşme için iletişime geçin ↗</a></div><p class="muted">Bilgilendirme: Anduwell 4 Professional kullanım rehberindeki açıklamalar üretici tarafından sağlanan bilgilerdir. Cihaz uygulamaları sağlık hizmeti, tanı veya tedavi yerine geçmez. Herhangi bir sağlık sorunu veya tedavi gerektiren durum için doktorunuza danışınız.</p></div></section>
-</main>
+ 
+<div class="anduwell-lightbox" id="anduwellLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
+<button class="lightbox-close" type="button" aria-label="Kapat">×</button>
+<button class="lightbox-prev" type="button" aria-label="Önceki fotoğraf">‹</button>
+<img class="lightbox-image" src="" alt="">
+<button class="lightbox-next" type="button" aria-label="Sonraki fotoğraf">›</button>
+<div class="lightbox-counter" aria-live="polite"></div>
+</div>
+<style>
+.anduwell-thumb{border:0;padding:0;background:#f5f5f1;border-radius:14px;overflow:hidden;cursor:zoom-in;display:flex;align-items:center;justify-content:center;min-height:280px;transition:transform .2s,box-shadow .2s}
+.anduwell-thumb:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.anduwell-thumb img{display:block;width:100%;height:280px;object-fit:contain}
+.anduwell-lightbox{position:fixed;inset:0;background:rgba(15,20,18,.88);z-index:9999;display:none;align-items:center;justify-content:center;padding:56px 76px}
+.anduwell-lightbox.is-open{display:flex}
+.anduwell-lightbox .lightbox-image{max-width:min(100%,1100px);max-height:calc(100vh - 112px);width:auto;height:auto;object-fit:contain;background:#fff;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+.anduwell-lightbox button{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:rgba(255,255,255,.94);color:#244b3c;font-size:32px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.anduwell-lightbox .lightbox-close{top:22px;right:24px;font-size:30px}
+.anduwell-lightbox .lightbox-prev{left:22px;top:50%;transform:translateY(-50%)}
+.anduwell-lightbox .lightbox-next{right:22px;top:50%;transform:translateY(-50%)}
+.anduwell-lightbox .lightbox-counter{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#fff;font-size:14px}
+@media(max-width:600px){.anduwell-lightbox{padding:58px 12px}.anduwell-lightbox .lightbox-image{max-width:100%;max-height:calc(100vh - 120px)}.anduwell-lightbox button{width:38px;height:38px}.anduwell-lightbox .lightbox-prev{left:8px}.anduwell-lightbox .lightbox-next{right:8px}}
+</style>
+<script>
+(function(){
+ const box=document.getElementById('anduwellLightbox');
+ if(!box || box.dataset.ready) return;
+ box.dataset.ready='1';
+ const thumbs=Array.from(document.querySelectorAll('.anduwell-thumb'));
+ const image=box.querySelector('.lightbox-image');
+ const counter=box.querySelector('.lightbox-counter');
+ const close=box.querySelector('.lightbox-close');
+ let index=0,previousFocus=null;
+ function show(){const source=thumbs[index].querySelector('img');image.src=source.src;image.alt=source.alt;counter.textContent=(index+1)+' / '+thumbs.length;}
+ function open(i){index=i;previousFocus=document.activeElement;show();box.classList.add('is-open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus();}
+ function hide(){box.classList.remove('is-open');box.setAttribute('aria-hidden','true');image.src='';document.body.style.overflow='';if(previousFocus)previousFocus.focus();}
+ function move(step){index=(index+step+thumbs.length)%thumbs.length;show();}
+ thumbs.forEach((button,i)=>button.addEventListener('click',()=>open(i)));
+ close.addEventListener('click',hide);
+ box.querySelector('.lightbox-prev').addEventListener('click',()=>move(-1));
+ box.querySelector('.lightbox-next').addEventListener('click',()=>move(1));
+ box.addEventListener('click',e=>{if(e.target===box)hide();});
+ document.addEventListener('keydown',e=>{if(!box.classList.contains('is-open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
+})();
+</script></main>
 <footer><div class="container footer-row"><img class="footer-logo" src="../assets/maris-shape-logo.png" alt="Maris Shape"><div class="footer-copy">© 2026 Maris Shape · Marmaris, Muğla</div><div class="footer-copy"><a href="../sikca-sorulan-sorular.html">Sıkça Sorulan Sorular</a> · <a href="../iletisim.html">İletişim</a></div></div></footer>
 <a class="whatsapp" href="https://wa.me/905515084910">WhatsApp ↗</a>
 </body></html>
