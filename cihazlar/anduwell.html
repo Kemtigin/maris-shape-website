@@ -89,25 +89,55 @@
 @media(max-width:600px){.anduwell-lightbox{padding:58px 12px}.anduwell-lightbox .lightbox-image{max-width:100%;max-height:calc(100vh - 120px)}.anduwell-lightbox button{width:38px;height:38px}.anduwell-lightbox .lightbox-prev{left:8px}.anduwell-lightbox .lightbox-next{right:8px}}
 </style>
 <script>
-(function(){
- const box=document.getElementById('anduwellLightbox');
- if(!box || box.dataset.ready) return;
- box.dataset.ready='1';
- const thumbs=Array.from(document.querySelectorAll('.anduwell-thumb'));
- const image=box.querySelector('.lightbox-image');
- const counter=box.querySelector('.lightbox-counter');
- const close=box.querySelector('.lightbox-close');
- let index=0,previousFocus=null;
- function show(){const source=thumbs[index].querySelector('img');image.src=source.src;image.alt=source.alt;counter.textContent=(index+1)+' / '+thumbs.length;}
- function open(i){index=i;previousFocus=document.activeElement;show();box.classList.add('is-open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus();}
- function hide(){box.classList.remove('is-open');box.setAttribute('aria-hidden','true');image.src='';document.body.style.overflow='';if(previousFocus)previousFocus.focus();}
- function move(step){index=(index+step+thumbs.length)%thumbs.length;show();}
- thumbs.forEach((button,i)=>button.addEventListener('click',()=>open(i)));
- close.addEventListener('click',hide);
- box.querySelector('.lightbox-prev').addEventListener('click',()=>move(-1));
- box.querySelector('.lightbox-next').addEventListener('click',()=>move(1));
- box.addEventListener('click',e=>{if(e.target===box)hide();});
- document.addEventListener('keydown',e=>{if(!box.classList.contains('is-open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
+(function () {
+  var galleryImages = Array.prototype.slice.call(document.querySelectorAll('.anduwell-thumb img'));
+  var modal = document.getElementById('anduwellLightbox');
+  if (!modal || !galleryImages.length) return;
+  var modalImage = modal.querySelector('.lightbox-image');
+  var counter = modal.querySelector('.lightbox-counter');
+  var current = 0;
+  function render() {
+    var item = galleryImages[current];
+    modalImage.setAttribute('src', item.getAttribute('src'));
+    modalImage.setAttribute('alt', item.getAttribute('alt') || 'Anduwell fotoğrafı');
+    counter.textContent = (current + 1) + ' / ' + galleryImages.length;
+  }
+  function open(index) {
+    current = index;
+    render();
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+    modalImage.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  function move(step) {
+    current = (current + step + galleryImages.length) % galleryImages.length;
+    render();
+  }
+  document.addEventListener('click', function (event) {
+    var thumb = event.target.closest ? event.target.closest('.anduwell-thumb') : null;
+    if (thumb) {
+      event.preventDefault();
+      var allThumbs = Array.prototype.slice.call(document.querySelectorAll('.anduwell-thumb'));
+      open(allThumbs.indexOf(thumb));
+      return;
+    }
+    if (event.target.closest && event.target.closest('.lightbox-close')) close();
+    if (event.target.closest && event.target.closest('.lightbox-prev')) move(-1);
+    if (event.target.closest && event.target.closest('.lightbox-next')) move(1);
+    if (event.target === modal) close();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (modal.style.display !== 'flex') return;
+    if (event.key === 'Escape') close();
+    if (event.key === 'ArrowLeft') move(-1);
+    if (event.key === 'ArrowRight') move(1);
+  });
 })();
 </script></main>
 <footer><div class="container footer-row"><img class="footer-logo" src="../assets/maris-shape-logo.png" alt="Maris Shape"><div class="footer-copy">© 2026 Maris Shape · Marmaris, Muğla</div><div class="footer-copy"><a href="../sikca-sorulan-sorular.html">Sıkça Sorulan Sorular</a> · <a href="../iletisim.html">İletişim</a></div></div></footer>
