@@ -18,9 +18,9 @@
     </div>
     <div class="reviews-carousel" aria-label="Google kullanıcı yorumları">
       <div class="reviews-track">
-        <article class="review-card"><div class="review-card-top"><div class="review-avatar">A</div><div class="review-author"><b>Aysun Türkoğlu</b><small>Google kullanıcısı</small></div><span class="review-google-g">G</span></div><div class="reviews-stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div><blockquote>Mükemmel fiyat</blockquote><div class="review-card-foot">Google · 5 yıldızlı yorum</div></article>
-        <article class="review-card"><div class="review-card-top"><div class="review-avatar">H</div><div class="review-author"><b>Hülya Özdemir</b><small>Google kullanıcısı</small></div><span class="review-google-g">G</span></div><div class="reviews-stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div><blockquote>kendim için verdiğim en güzel karardı marisshape başlamak, tertemiz ortamda bütün adımlarını titizlikle takip edip güler yüzlü samimi içten oldukları içinde ayrıca çok teşekkür ederim 😊</blockquote><div class="review-card-foot">Google üzerinden paylaşıldı</div></article>
         <article class="review-card"><div class="review-card-top"><div class="review-avatar">N</div><div class="review-author"><b>Nedret Yelda Yaşar</b><small>Google kullanıcısı</small></div><span class="review-google-g">G</span></div><div class="reviews-stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div><blockquote>Andülasyon seansları için kendisine gidiyorum. Güler yüzü, samimiyeti, ilgi ve alakası sayesinde kendimi çok rahat hissediyorum. İşini severek ve özenle yaptığı her halinden belli. Kendisine güzel enerjisi ve ilgisi için çok teşekkür ediyorum. Gönül rahatlığıyla tavsiye ederim. 🌸</blockquote><div class="review-card-foot">Google üzerinden paylaşıldı</div></article>
+        <article class="review-card"><div class="review-card-top"><div class="review-avatar">H</div><div class="review-author"><b>Hülya Özdemir</b><small>Google kullanıcısı</small></div><span class="review-google-g">G</span></div><div class="reviews-stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div><blockquote>kendim için verdiğim en güzel karardı marisshape başlamak, tertemiz ortamda bütün adımlarını titizlikle takip edip güler yüzlü samimi içten oldukları içinde ayrıca çok teşekkür ederim 😊</blockquote><div class="review-card-foot">Google üzerinden paylaşıldı</div></article>
+        <article class="review-card"><div class="review-card-top"><div class="review-avatar">A</div><div class="review-author"><b>Aysun Türkoğlu</b><small>Google kullanıcısı</small></div><span class="review-google-g">G</span></div><div class="reviews-stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div><blockquote>Mükemmel fiyat</blockquote><div class="review-card-foot">Google · 5 yıldızlı yorum</div></article>
       </div>
     </div>
     <div class="reviews-controls"><span class="reviews-hint">Yorumları kaydırarak inceleyin</span><div class="reviews-buttons"><button type="button" class="review-prev" aria-label="Önceki yorum">←</button><button type="button" class="review-next" aria-label="Sonraki yorum">→</button></div></div>
@@ -61,13 +61,36 @@
  const rail=document.querySelector('.reviews-carousel');
  if(!rail)return;
  const cards=Array.from(rail.querySelectorAll('.review-card'));
+ const prev=document.querySelector('.review-prev');
+ const next=document.querySelector('.review-next');
  let timer=null;
- function step(){const next=rail.scrollLeft+cards[0].getBoundingClientRect().width+18;const end=rail.scrollWidth-rail.clientWidth-4;if(next>=end)rail.scrollTo({left:0,behavior:'smooth'});else rail.scrollTo({left:next,behavior:'smooth'});}
+ let current=0;
+ let scrollFrame=null;
+ function goTo(index){
+   current=(index+cards.length)%cards.length;
+   const left=cards[current].offsetLeft-cards[0].offsetLeft;
+   rail.scrollTo({left,behavior:'smooth'});
+ }
+ function step(){goTo(current+1);}
+ function syncIndex(){
+   if(scrollFrame)cancelAnimationFrame(scrollFrame);
+   scrollFrame=requestAnimationFrame(()=>{
+     let nearest=0,min=Infinity;
+     cards.forEach((card,i)=>{
+       const distance=Math.abs((card.offsetLeft-cards[0].offsetLeft)-rail.scrollLeft);
+       if(distance<min){min=distance;nearest=i;}
+     });
+     current=nearest;
+   });
+ }
  function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(step,30000);}
  function stop(){if(timer){clearInterval(timer);timer=null;}}
- rail.addEventListener('mouseenter',stop);rail.addEventListener('mouseleave',start);rail.addEventListener('focusin',stop);rail.addEventListener('focusout',start);rail.addEventListener('touchstart',stop,{passive:true});rail.addEventListener('touchend',start,{passive:true});
- document.querySelector('.review-prev').addEventListener('click',()=>{rail.scrollBy({left:-(cards[0].getBoundingClientRect().width+18),behavior:'smooth'});start();});
- document.querySelector('.review-next').addEventListener('click',()=>{step();start();});
+ rail.addEventListener('scroll',syncIndex,{passive:true});
+ rail.addEventListener('mouseenter',stop);rail.addEventListener('mouseleave',start);
+ rail.addEventListener('focusin',stop);rail.addEventListener('focusout',start);
+ rail.addEventListener('touchstart',stop,{passive:true});rail.addEventListener('touchend',start,{passive:true});
+ prev.addEventListener('click',()=>{goTo(current-1);start();});
+ next.addEventListener('click',()=>{goTo(current+1);start();});
  start();
 })();
 </script>
