@@ -15,9 +15,18 @@
 .detox-device-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:430px;isolation:isolate}
 .detox-device-stage:before{content:"";position:absolute;z-index:-1;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.92) 0%,rgba(207,226,210,.72) 48%,rgba(207,226,210,0) 73%);filter:blur(5px)}
 .detox-device-stage img{display:block;width:auto;height:clamp(360px,39vw,500px);max-width:100%;object-fit:contain;filter:drop-shadow(0 22px 24px rgba(31,58,43,.17));}
-.detox-inline-video{width:100%;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;background:transparent}
-.detox-inline-video video{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:transparent}
-@media(max-width:760px){.detox-page-hero{padding:44px 0 30px}.detox-title-grid{grid-template-columns:1fr;gap:8px;min-height:0}.detox-title-copy h1{font-size:clamp(3.2rem,16vw,5rem)}.detox-device-stage{min-height:0;height:340px}.detox-device-stage img{height:340px;max-width:90%}.detox-inline-video video{max-height:520px}}
+.detox-video-card{position:relative;isolation:isolate;width:100%;min-width:0;padding:24px 24px 18px;border:1px solid rgba(79,111,83,.16);border-radius:26px;background:linear-gradient(145deg,#edf2e9 0%,#f7f5ed 58%,#e5ede3 100%);box-shadow:0 18px 42px rgba(36,62,44,.08);overflow:hidden}
+.detox-video-card:before,.detox-video-card:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(115,145,113,.16);border-radius:50%;pointer-events:none}
+.detox-video-card:before{width:270px;height:270px;right:-105px;top:-130px}
+.detox-video-card:after{width:190px;height:190px;left:-100px;bottom:-95px}
+.detox-video-heading{display:flex;flex-direction:column;gap:7px;margin:0 0 16px 2px;color:#244432}
+.detox-video-heading span{font-size:10px;letter-spacing:2.2px;font-weight:700;color:#8b7945}
+.detox-video-heading b{font-family:Georgia,serif;font-size:clamp(19px,2vw,24px);font-weight:400;line-height:1.2}
+.detox-inline-video{width:100%;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:15px;background:#1d2924;box-shadow:0 10px 25px rgba(25,42,32,.12)}
+.detox-inline-video video{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#1d2924}
+.detox-video-foot{display:flex;align-items:center;gap:10px;margin:15px 3px 0;font-size:9px;letter-spacing:1.8px;font-weight:700;color:#758477}
+.detox-video-foot i{display:block;width:25px;height:1px;background:#c5a35c}
+@media(max-width:760px){.detox-page-hero{padding:44px 0 30px}.detox-title-grid{grid-template-columns:1fr;gap:8px;min-height:0}.detox-title-copy h1{font-size:clamp(3.2rem,16vw,5rem)}.detox-device-stage{min-height:0;height:340px}.detox-device-stage img{height:340px;max-width:90%}.detox-video-card{padding:17px 16px 14px;border-radius:20px}.detox-inline-video video{max-height:520px}.detox-video-heading{margin-bottom:12px}.detox-video-foot{font-size:8px;letter-spacing:1.3px}}
 </style>
 </head>
 <body>
@@ -37,7 +46,7 @@
 <main>
 <section class="page-hero detox-page-hero"><div class="container detox-title-grid"><div class="detox-title-copy"><div class="eyebrow">HHP ANDULIGHT TEKNOLOJİSİ</div><h1>DetoxBody</h1><p>AnduLight teknolojisiyle çalışan DetoxBody, vücut bakımına yönelik non-invaziv bir wellness uygulamasıdır. Cihazı ve Maris Shape'teki uygulama yaklaşımını yakından tanıyın.</p><div class="actions"><a class="btn" href="https://wa.me/905515084910">DetoxBody hakkında bilgi alın ↗</a><a class="btn light" href="../iletisim.html">Merkezimizi ziyaret edin</a></div></div><div class="detox-device-stage"><img src="../assets/Detoxbody%20-5.png" alt="HHP DetoxBody AnduLight cihazı"></div></div></section>
 <section><div class="container detail-grid">
-<div class="detox-inline-video"><video autoplay muted loop playsinline preload="metadata" aria-label="DetoxBody uygulamasından kısa görüntü"><source src="../assets/Detoxbody%20-3.mp4" type="video/mp4"></video></div>
+<div class="detox-video-card"><div class="detox-video-heading"><span>MARIS SHAPE'TE UYGULAMA</span><b>Uygulama sürecinden kısa bir kesit</b></div><div class="detox-inline-video"><video autoplay muted loop playsinline preload="metadata" aria-label="DetoxBody uygulamasından kısa görüntü"><source src="../assets/Detoxbody%20-3.mp4" type="video/mp4"></video></div><div class="detox-video-foot"><span>DETOXBODY</span><i></i><span>ANDULIGHT TEKNOLOJİSİ</span></div></div>
 <div class="detail-copy"><div class="eyebrow">MARIS SHAPE TEKNOLOJİLERİ</div><h2>DetoxBody AnduLight ile tanışın.</h2>
 <p>HHP DetoxBody, üreticinin AnduLight Lipo Re-Modulation olarak adlandırdığı fotobiyomodülasyon teknolojisini kullanan bir wellness cihazıdır. Uygulama, cilt üzerine yerleştirilen büyük ve küçük pedler aracılığıyla gerçekleştirilir.</p>
 <p>Üretici dokümanında cihaz; vücut şekillendirme ve bakım uygulamalarını desteklemek üzere tasarlanmış, cerrahi işlem gerektirmeyen bir sistem olarak tanımlanır. Maris Shape'te uygulama, cihazın kullanım talimatları ve kişisel uygunluk dikkate alınarak planlanır.</p>
