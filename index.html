@@ -38,7 +38,10 @@
 .reviews-stars{color:#d2a33f;letter-spacing:2px;font-size:17px;line-height:1.2}
 .reviews-carousel{overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 2px 12px}
 .reviews-carousel::-webkit-scrollbar{display:none}
-.reviews-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px}
+.reviews-carousel{max-width:940px;margin:0 auto}
+.reviews-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:18px}
+.review-card{width:100%;max-width:900px;min-height:230px;margin:0 auto;padding:clamp(24px,4vw,38px)}
+.review-card blockquote{font-size:clamp(15px,1.5vw,17px);line-height:1.85}
 .review-card{scroll-snap-align:start;min-height:250px;padding:24px;border:1px solid rgba(65,98,72,.14);border-radius:20px;background:rgba(255,255,255,.88);box-shadow:0 12px 30px rgba(34,57,40,.055);display:flex;flex-direction:column}
 .review-card-top{display:flex;align-items:center;gap:11px;margin-bottom:13px}
 .review-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e4ece2;color:#31513c;font-weight:600}
@@ -49,8 +52,8 @@
 .reviews-controls{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
 .reviews-hint{font-size:12px;color:#829085}
 .reviews-buttons{display:flex;gap:9px}.reviews-buttons button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(49,81,60,.22);background:#fff;color:#294a35;font-size:19px;cursor:pointer;transition:background .2s,color .2s}.reviews-buttons button:hover{background:#294a35;color:#fff}
-@media(max-width:900px){.reviews-track{grid-auto-columns:calc((100% - 18px)/2)}}
-@media(max-width:600px){.reviews-section{padding:62px 0}.reviews-heading{align-items:flex-start;flex-direction:column}.reviews-google{padding:11px 14px}.reviews-track{grid-auto-columns:88%}.review-card{padding:20px;min-height:270px}.reviews-hint{max-width:190px;line-height:1.5}}
+@media(max-width:900px){.reviews-carousel{max-width:100%}}
+@media(max-width:600px){.reviews-section{padding:62px 0}.reviews-heading{align-items:flex-start;flex-direction:column}.reviews-google{padding:11px 14px}.reviews-track{grid-auto-columns:88%}.review-card{padding:22px 20px;min-height:250px}.review-card blockquote{font-size:15px;line-height:1.8}.reviews-hint{max-width:190px;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){.reviews-carousel{scroll-behavior:auto}}
 </style>
 <script>
