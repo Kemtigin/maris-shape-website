@@ -7,11 +7,17 @@
 <title>DetoxBody AnduLight | Maris Shape</title>
 <link rel="stylesheet" href="../styles.css">
 <style>
-.detox-title-grid{display:grid;grid-template-columns:1fr minmax(260px,.78fr);gap:48px;align-items:center}
-.detox-title-grid img{width:100%;max-height:300px;object-fit:contain;object-position:center}
+.detox-page-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,rgba(196,218,199,.72) 0%,rgba(229,237,225,.5) 34%,transparent 68%),linear-gradient(112deg,#f4f3ec 0%,#edf2e9 58%,#e3ece2 100%);padding:72px 0 58px}
+.detox-title-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.88fr);gap:34px;align-items:center;min-height:440px}
+.detox-title-copy{position:relative;z-index:1;max-width:620px}
+.detox-title-copy h1{font-size:clamp(3.5rem,7vw,6.4rem);line-height:.98;letter-spacing:-.045em;margin:18px 0 22px}
+.detox-title-copy p{max-width:570px;font-size:1.12rem;line-height:1.8}
+.detox-device-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:430px;isolation:isolate}
+.detox-device-stage:before{content:"";position:absolute;z-index:-1;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.92) 0%,rgba(207,226,210,.72) 48%,rgba(207,226,210,0) 73%);filter:blur(5px)}
+.detox-device-stage img{display:block;width:auto;height:clamp(360px,39vw,500px);max-width:100%;object-fit:contain;filter:drop-shadow(0 22px 24px rgba(31,58,43,.17));}
 .detox-inline-video{width:100%;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;background:transparent}
 .detox-inline-video video{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:transparent}
-@media(max-width:760px){.detox-title-grid{grid-template-columns:1fr;gap:18px}.detox-title-grid img{max-height:250px}.detox-inline-video video{max-height:520px}}
+@media(max-width:760px){.detox-page-hero{padding:44px 0 30px}.detox-title-grid{grid-template-columns:1fr;gap:8px;min-height:0}.detox-title-copy h1{font-size:clamp(3.2rem,16vw,5rem)}.detox-device-stage{min-height:0;height:340px}.detox-device-stage img{height:340px;max-width:90%}.detox-inline-video video{max-height:520px}}
 </style>
 </head>
 <body>
@@ -29,7 +35,7 @@
 </nav><a class="nav-cta" href="https://wa.me/905515084910">Randevu Alın ↗</a><button class="menu-btn" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
 </div></header>
 <main>
-<section class="page-hero detox-page-hero"><div class="container detox-title-grid"><div><div class="eyebrow">HHP ANDULIGHT TEKNOLOJİSİ</div><h1>DetoxBody</h1><p>AnduLight teknolojisiyle çalışan DetoxBody, vücut bakımına yönelik non-invaziv bir wellness uygulamasıdır. Cihazı ve Maris Shape'teki uygulama yaklaşımını yakından tanıyın.</p></div><img src="../assets/Detoxbody%20-4.jpg" alt="HHP DetoxBody AnduLight cihazı"></div></section>
+<section class="page-hero detox-page-hero"><div class="container detox-title-grid"><div class="detox-title-copy"><div class="eyebrow">HHP ANDULIGHT TEKNOLOJİSİ</div><h1>DetoxBody</h1><p>AnduLight teknolojisiyle çalışan DetoxBody, vücut bakımına yönelik non-invaziv bir wellness uygulamasıdır. Cihazı ve Maris Shape'teki uygulama yaklaşımını yakından tanıyın.</p><div class="actions"><a class="btn" href="https://wa.me/905515084910">DetoxBody hakkında bilgi alın ↗</a><a class="btn light" href="../iletisim.html">Merkezimizi ziyaret edin</a></div></div><div class="detox-device-stage"><img src="../assets/Detoxbody%20-5.png" alt="HHP DetoxBody AnduLight cihazı"></div></div></section>
 <section><div class="container detail-grid">
 <div class="detox-inline-video"><video autoplay muted loop playsinline preload="metadata" aria-label="DetoxBody uygulamasından kısa görüntü"><source src="../assets/Detoxbody%20-3.mp4" type="video/mp4"></video></div>
 <div class="detail-copy"><div class="eyebrow">MARIS SHAPE TEKNOLOJİLERİ</div><h2>DetoxBody AnduLight ile tanışın.</h2>
