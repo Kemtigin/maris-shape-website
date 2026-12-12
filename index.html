@@ -115,6 +115,11 @@
       <h2>Instagram’dan güncel paylaşımlarımız.</h2>
       <p>Merkezimizden haberler, uygulama deneyimleri ve yeni paylaşımlarımız için Instagram’da bize katılın.</p>
     </div>
+    <a class="instagram-profile-card" href="https://www.instagram.com/marisshape/" target="_blank" rel="noopener noreferrer" aria-label="Maris Shape Instagram profilini aç">
+      <img src="assets/maris-shape-logo.png" alt="Maris Shape logosu">
+      <span class="instagram-profile-copy"><strong>Maris Shape</strong><small>@marisshape</small><span>Instagram profilimizi ziyaret edin</span></span>
+      <span class="instagram-profile-arrow" aria-hidden="true">↗</span>
+    </a>
     <div class="instagram-feed-wrap">
       <script defer src="https://feedsnap.app/widget/feed.js"></script>
       <feedsnap-feed feed-id="sZfU270X"></feedsnap-feed>
@@ -126,6 +131,16 @@
 .instagram-heading{text-align:center;max-width:720px;margin:0 auto 30px}
 .instagram-feed-wrap{width:100%;max-width:1120px;margin:0 auto;min-height:180px}
 .instagram-feed-wrap feedsnap-feed{display:block;width:100%}
+.instagram-profile-card{display:flex;align-items:center;gap:18px;width:min(100%,520px);margin:0 auto 30px;padding:16px 20px;border:1px solid rgba(65,98,72,.14);border-radius:18px;background:#fff;text-decoration:none;color:#294735;box-shadow:0 10px 28px rgba(34,57,40,.055);transition:transform .2s,box-shadow .2s}
+.instagram-profile-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(34,57,40,.09)}
+.instagram-profile-card>img{width:76px;height:76px;flex:0 0 76px;object-fit:cover;border-radius:50%;border:1px solid #e7e9df}
+.instagram-profile-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.instagram-profile-copy strong{font-size:17px;color:#294735}
+.instagram-profile-copy small{font-size:13px;color:#778579}
+.instagram-profile-copy>span{font-size:12px;color:#9a7a35;margin-top:3px}
+.instagram-profile-arrow{margin-left:auto;font-size:24px;color:#496c50}
+@media(max-width:480px){.instagram-profile-card{gap:13px;padding:13px 15px}.instagram-profile-card>img{width:62px;height:62px;flex-basis:62px}.instagram-profile-copy strong{font-size:15px}}
+
 @media(max-width:700px){.instagram-section{padding:58px 0}.instagram-heading{margin-bottom:24px}}
 </style>
 <section class="dark"><div class="container"><div class="review-panel"><h2>Maris Shape deneyimini keşfedin.</h2><p>Merkezimiz, teknolojilerimiz ve uygulama sürecimiz hakkında merak ettiklerinizi öğrenin. Size yardımcı olmaktan mutluluk duyarız.</p><a class="btn" href="https://wa.me/905515084910">Bizimle iletişime geçin ↗</a></div></div></section>
