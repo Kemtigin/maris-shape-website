@@ -70,7 +70,7 @@
 
 /* Final visual corrections: clip the device photo itself and enlarge the report footage. */
 .analysis-page-intro .analysis-hero-visual{overflow:hidden!important;border-radius:40px!important;clip-path:inset(0 round 40px)!important}
-.analysis-page-intro .analysis-hero-visual img{display:block!important;border-radius:40px!important;clip-path:inset(0 round 40px)!important;overflow:hidden!important;object-fit:cover!important;object-position:center!important}
+.analysis-page-intro .analysis-hero-visual img{display:block!important;width:86%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;border-radius:40px!important;clip-path:inset(0 round 40px)!important;overflow:hidden!important;filter:brightness(1.08) contrast(1.02) drop-shadow(0 18px 22px rgba(31,58,43,.16))!important}
 .analysis-story-row:nth-of-type(3) .analysis-story-media{height:auto;min-height:500px;display:flex;flex-direction:column;justify-content:center}
 .analysis-story-row:nth-of-type(3) .analysis-story-media video{height:500px!important;width:100%!important;object-fit:contain!important;transform:scale(2.75)!important;transform-origin:center center!important;border-radius:0!important}
 @media(max-width:850px){.analysis-story-row:nth-of-type(3) .analysis-story-media{min-height:420px}.analysis-story-row:nth-of-type(3) .analysis-story-media video{height:420px!important;transform:scale(2.15)!important}}
@@ -84,9 +84,8 @@
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
   const video=entry.target;
   if(entry.isIntersecting){video.muted=true;video.play().catch(()=>{});}
-  else{video.pause();}
  }),{threshold:.35});
- videos.forEach(video=>observer.observe(video));
+ videos.forEach(video=>{video.muted=true;video.setAttribute('autoplay','');video.play().catch(()=>{});observer.observe(video);});
  const modal=document.querySelector('.analysis-video-modal');
  const largeVideo=modal.querySelector('video');
  videos.forEach(video=>video.addEventListener('click',()=>{
