@@ -76,18 +76,19 @@
 @media(max-width:850px){.analysis-story-row:nth-of-type(3) .analysis-story-media{min-height:420px}.analysis-story-row:nth-of-type(3) .analysis-story-media video{height:420px!important;transform:scale(2.15)!important}}
 @media(max-width:600px){.analysis-story-row:nth-of-type(3) .analysis-story-media{min-height:380px}.analysis-story-row:nth-of-type(3) .analysis-story-media video{height:380px!important;transform:scale(1.9)!important}}
 
-/* Report video: show the original frame without zoom or decorative card. */
-.analysis-story-row:nth-of-type(3) .analysis-story-media{
-  min-height:0!important;height:auto!important;padding:0!important;
+/* Report footage: crop the embedded side bars by presenting the original portrait footage in a portrait viewport. */
+.analysis-story-row:last-child .analysis-story-media{
+  width:min(100%,360px)!important;aspect-ratio:9/16!important;
+  min-height:0!important;height:auto!important;padding:0!important;margin-inline:auto!important;
   border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;overflow:visible!important;display:block!important;
+  box-shadow:none!important;overflow:hidden!important;display:block!important;
 }
-.analysis-story-row:nth-of-type(3) .analysis-story-media video{
-  display:block!important;width:100%!important;height:auto!important;
-  max-height:none!important;object-fit:contain!important;object-position:center!important;
-  transform:none!important;border-radius:0!important;background:transparent!important;
+.analysis-story-row:last-child .analysis-story-media video{
+  display:block!important;width:100%!important;height:100%!important;
+  max-height:none!important;object-fit:cover!important;object-position:center center!important;
+  transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;
 }
-.analysis-story-row:nth-of-type(3) .analysis-story-media span{padding:10px 0 0!important}
+.analysis-story-row:last-child .analysis-story-media span{padding:10px 0 0!important}
 </style>
 <dialog class="analysis-video-modal" aria-label="Videoyu büyük ekranda izleyin"><button class="analysis-video-close" type="button" aria-label="Kapat">×</button><video controls muted playsinline autoplay></video></dialog>
 <script>
